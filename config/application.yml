@@ -13,10 +13,9 @@ spring:
       chat: ollama
     embedding:
       transformer:
-        onnx:
-          model-uri: https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/onnx/model.onnx
-        tokenizer:
-          uri: https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/tokenizer.json
+        cache:
+          enabled: true
+          directory: ${user.home}/.cache/trsshi-rag/onnx
     ollama:
       base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
       chat:
@@ -28,8 +27,7 @@ spring:
         index-type: HNSW
         distance-type: COSINE_DISTANCE
         dimensions: 384
-        initialize-schema: true
-        table-name: rag_chunks
+        initialize-schema: false
 
 rag:
   corpus:
@@ -42,3 +40,6 @@ rag:
   retrieval:
     top-k: 5
     rrf-k: 60
+    hnsw-m: 16
+    hnsw-ef-construction: 64
+    hnsw-ef-search: 80

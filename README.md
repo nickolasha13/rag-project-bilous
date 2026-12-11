@@ -91,7 +91,17 @@
    ```
    Результат зберігається у `data/processed/chunks.jsonl` (4 349 документів -> 5 995 чанків, 7,22 МіБ), а Data Card у [reports/lab-2/data-card.md](reports/lab-2/data-card.md).
 
-6. Запуск застосунку з конфігурацією з `config/application.yml`:
+6. Індексація корпусу у PostgreSQL (`pgvector` HNSW, `all-MiniLM-L6-v2` ONNX у Java, ЛР3):
    ```sh
-   mvn spring-boot:run -Dspring-boot.run.arguments="--spring.config.additional-location=file:./config/application.yml"
+   mvn spring-boot:run -Dspring-boot.run.arguments="index --spring.config.additional-location=file:./config/application.yml"
+   ```
+
+7. Векторний CLI-пошук (`top-5`, ЛР3):
+   ```sh
+   mvn spring-boot:run -Dspring-boot.run.arguments="search 'How does BaSFormer regularize sparse attention to reduce overfitting in transformers?' 5 --spring.config.additional-location=file:./config/application.yml"
+   ```
+
+8. Оцінювання `Recall@5` / `Recall@10` та підбір параметрів HNSW на `tests/eval-set.jsonl` (ЛР3):
+   ```sh
+   mvn spring-boot:run -Dspring-boot.run.arguments="eval-retrieval --spring.config.additional-location=file:./config/application.yml"
    ```

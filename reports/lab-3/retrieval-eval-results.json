@@ -1,0 +1,333 @@
+{
+  "eval_set_path" : "tests/eval-set.jsonl",
+  "query_count" : 25,
+  "final_index_stats" : {
+    "vector_count" : 5995,
+    "dimensions" : 384,
+    "model_name" : "sentence-transformers/all-MiniLM-L6-v2",
+    "table_bytes" : 16302080,
+    "table_size_pretty" : "16 MB",
+    "hnsw_index_bytes" : 12238848,
+    "hnsw_index_size_pretty" : "12 MB",
+    "total_relation_bytes" : 28811264,
+    "total_relation_size_pretty" : "27 MB",
+    "hnsw_m" : 16,
+    "hnsw_ef_construction" : 64,
+    "hnsw_ef_search_default" : 40,
+    "hnsw_build_ms" : 946
+  },
+  "experiments" : [ {
+    "config_name" : "hnsw_low_m4_efc16_efs10",
+    "exact_scan" : false,
+    "m" : 4,
+    "ef_construction" : 16,
+    "ef_search" : 10,
+    "recall_at_5" : 0.76,
+    "recall_at_10" : 0.76,
+    "doc_recall_at_5" : 0.76,
+    "doc_recall_at_10" : 0.76,
+    "mrr_at_10" : 0.72,
+    "hits_at_5" : 19,
+    "hits_at_10" : 19,
+    "avg_latency_ms" : 1.38,
+    "p95_latency_ms" : 1.71,
+    "misses_at_10" : [ {
+      "query_id" : "Q01",
+      "expected_chunk_id" : "W4396574723#c0",
+      "doc_rank_in_top10" : -1,
+      "top1_chunk_id" : "W4391598755#c0",
+      "top1_score" : 0.5505
+    }, {
+      "query_id" : "Q05",
+      "expected_chunk_id" : "W4398254973#c0",
+      "doc_rank_in_top10" : -1,
+      "top1_chunk_id" : "W4401884238#c0",
+      "top1_score" : 0.4451
+    }, {
+      "query_id" : "Q06",
+      "expected_chunk_id" : "W4399177124#c0",
+      "doc_rank_in_top10" : -1,
+      "top1_chunk_id" : "W4393636542#c0",
+      "top1_score" : 0.647
+    }, {
+      "query_id" : "Q07",
+      "expected_chunk_id" : "W4405293926#c0",
+      "doc_rank_in_top10" : -1,
+      "top1_chunk_id" : "W4402170292#c1",
+      "top1_score" : 0.3993
+    }, {
+      "query_id" : "Q18",
+      "expected_chunk_id" : "W4391842145#c1",
+      "doc_rank_in_top10" : -1,
+      "top1_chunk_id" : "W4392004327#c1",
+      "top1_score" : 0.4245
+    }, {
+      "query_id" : "Q23",
+      "expected_chunk_id" : "W4403139848#c1",
+      "doc_rank_in_top10" : -1,
+      "top1_chunk_id" : "W4395481535#c1",
+      "top1_score" : 0.3857
+    } ],
+    "hnsw_build_ms" : 307,
+    "hnsw_index_bytes" : 12247040,
+    "hnsw_index_size_pretty" : "12 MB"
+  }, {
+    "config_name" : "hnsw_default_m16_efc64_efs40",
+    "exact_scan" : false,
+    "m" : 16,
+    "ef_construction" : 64,
+    "ef_search" : 40,
+    "recall_at_5" : 0.96,
+    "recall_at_10" : 0.96,
+    "doc_recall_at_5" : 1.0,
+    "doc_recall_at_10" : 1.0,
+    "mrr_at_10" : 0.92,
+    "hits_at_5" : 24,
+    "hits_at_10" : 24,
+    "avg_latency_ms" : 1.82,
+    "p95_latency_ms" : 2.56,
+    "misses_at_10" : [ {
+      "query_id" : "Q18",
+      "expected_chunk_id" : "W4391842145#c1",
+      "doc_rank_in_top10" : 1,
+      "top1_chunk_id" : "W4391842145#c0",
+      "top1_score" : 0.7716
+    } ],
+    "hnsw_build_ms" : 956,
+    "hnsw_index_bytes" : 12238848,
+    "hnsw_index_size_pretty" : "12 MB"
+  }, {
+    "config_name" : "hnsw_tuned_m16_efc64_efs80",
+    "exact_scan" : false,
+    "m" : 16,
+    "ef_construction" : 64,
+    "ef_search" : 80,
+    "recall_at_5" : 1.0,
+    "recall_at_10" : 1.0,
+    "doc_recall_at_5" : 1.0,
+    "doc_recall_at_10" : 1.0,
+    "mrr_at_10" : 0.9333,
+    "hits_at_5" : 25,
+    "hits_at_10" : 25,
+    "avg_latency_ms" : 1.77,
+    "p95_latency_ms" : 2.94,
+    "misses_at_10" : [ ],
+    "hnsw_build_ms" : 933,
+    "hnsw_index_bytes" : 12238848,
+    "hnsw_index_size_pretty" : "12 MB"
+  }, {
+    "config_name" : "hnsw_high_m32_efc128_efs100",
+    "exact_scan" : false,
+    "m" : 32,
+    "ef_construction" : 128,
+    "ef_search" : 100,
+    "recall_at_5" : 1.0,
+    "recall_at_10" : 1.0,
+    "doc_recall_at_5" : 1.0,
+    "doc_recall_at_10" : 1.0,
+    "mrr_at_10" : 0.9333,
+    "hits_at_5" : 25,
+    "hits_at_10" : 25,
+    "avg_latency_ms" : 12.13,
+    "p95_latency_ms" : 13.92,
+    "misses_at_10" : [ ],
+    "hnsw_build_ms" : 2537,
+    "hnsw_index_bytes" : 12681216,
+    "hnsw_index_size_pretty" : "12 MB"
+  }, {
+    "config_name" : "exact_cosine_scan",
+    "exact_scan" : true,
+    "m" : 0,
+    "ef_construction" : 0,
+    "ef_search" : 0,
+    "recall_at_5" : 1.0,
+    "recall_at_10" : 1.0,
+    "doc_recall_at_5" : 1.0,
+    "doc_recall_at_10" : 1.0,
+    "mrr_at_10" : 0.9333,
+    "hits_at_5" : 25,
+    "hits_at_10" : 25,
+    "avg_latency_ms" : 11.69,
+    "p95_latency_ms" : 12.95,
+    "misses_at_10" : [ ],
+    "hnsw_build_ms" : 0,
+    "hnsw_index_bytes" : 0,
+    "hnsw_index_size_pretty" : "0 bytes (seq scan)"
+  } ],
+  "sample_top5_searches" : [ {
+    "query_id" : "Q01",
+    "query" : "How are pairwise maximum entropy models evaluated on spiking activity of large cortical neuron populations?",
+    "expected_chunk_id" : "W4396574723#c0",
+    "top5" : [ {
+      "rank" : 1,
+      "chunk_id" : "W4396574723#c0",
+      "doc_id" : "W4396574723",
+      "score" : 0.8498,
+      "title" : "The quality and complexity of pairwise maximum entropy models for large cortical populations"
+    }, {
+      "rank" : 2,
+      "chunk_id" : "W4400118723#c0",
+      "doc_id" : "W4400118723",
+      "score" : 0.5964,
+      "title" : "The Mechanics Underpinning Non-Deterministic Computation in Cortical Neural Networks"
+    }, {
+      "rank" : 3,
+      "chunk_id" : "W4401408513#c0",
+      "doc_id" : "W4401408513",
+      "score" : 0.5899,
+      "title" : "Robust entropy rate estimation for nonstationary neuronal calcium spike trains based on empirical probabilities"
+    }, {
+      "rank" : 4,
+      "chunk_id" : "W4401408513#c1",
+      "doc_id" : "W4401408513",
+      "score" : 0.5832,
+      "title" : "Robust entropy rate estimation for nonstationary neuronal calcium spike trains based on empirical probabilities"
+    }, {
+      "rank" : 5,
+      "chunk_id" : "W4391598755#c0",
+      "doc_id" : "W4391598755",
+      "score" : 0.5505,
+      "title" : "Applications of information geometry to spiking neural network activity"
+    } ]
+  }, {
+    "query_id" : "Q02",
+    "query" : "What limits the scaling of LHC CMS data processing software on 64-core AMD EPYC and 128-core ARM CPUs?",
+    "expected_chunk_id" : "W4396662088#c0",
+    "top5" : [ {
+      "rank" : 1,
+      "chunk_id" : "W4396662088#c0",
+      "doc_id" : "W4396662088",
+      "score" : 0.7382,
+      "title" : "CMSSW Scaling Limits on Many-Core Machines"
+    }, {
+      "rank" : 2,
+      "chunk_id" : "W4394966901#c1",
+      "doc_id" : "W4394966901",
+      "score" : 0.4507,
+      "title" : "An FPGA-Based Lightweight Semantic Segmentation Neural Network With Optimized Ghost Module"
+    }, {
+      "rank" : 3,
+      "chunk_id" : "W4394805411#c1",
+      "doc_id" : "W4394805411",
+      "score" : 0.4289,
+      "title" : "Ara2: Exploring Single- and Multi-Core Vector Processing With an Efficient RVV 1.0 Compliant Open-Source Processor"
+    }, {
+      "rank" : 4,
+      "chunk_id" : "W4404961763#c1",
+      "doc_id" : "W4404961763",
+      "score" : 0.4267,
+      "title" : "Compressing Neural Networks Using Learnable 1-D Non-Linear Functions"
+    }, {
+      "rank" : 5,
+      "chunk_id" : "W4405242261#c1",
+      "doc_id" : "W4405242261",
+      "score" : 0.4196,
+      "title" : "Optimized One-Dimensional SQIsign Verification on Intel and Cortex-M4"
+    } ]
+  }, {
+    "query_id" : "Q03",
+    "query" : "How does EG-NAS prevent premature convergence to local optima in differentiable neural architecture search?",
+    "expected_chunk_id" : "W4393154517#c0",
+    "top5" : [ {
+      "rank" : 1,
+      "chunk_id" : "W4393154517#c0",
+      "doc_id" : "W4393154517",
+      "score" : 0.6544,
+      "title" : "EG-NAS: Neural Architecture Search with Fast Evolutionary Exploration"
+    }, {
+      "rank" : 2,
+      "chunk_id" : "W4399611051#c0",
+      "doc_id" : "W4399611051",
+      "score" : 0.5554,
+      "title" : "Early-quit evolutionary search of hybrid channel attention networks for image classification"
+    }, {
+      "rank" : 3,
+      "chunk_id" : "W4391936163#c0",
+      "doc_id" : "W4391936163",
+      "score" : 0.5497,
+      "title" : "STO-DARTS: Stochastic Bilevel Optimization for Differentiable Neural Architecture Search"
+    }, {
+      "rank" : 4,
+      "chunk_id" : "W4392499319#c0",
+      "doc_id" : "W4392499319",
+      "score" : 0.5423,
+      "title" : "Evolving blocks by segmentation for neural architecture search"
+    }, {
+      "rank" : 5,
+      "chunk_id" : "W4402916499#c0",
+      "doc_id" : "W4402916499",
+      "score" : 0.5382,
+      "title" : "OStr-DARTS: Differentiable Neural Architecture Search Based on Operation Strength"
+    } ]
+  }, {
+    "query_id" : "Q04",
+    "query" : "How is differential evolution Markov chain Monte Carlo with selection used for uncertainty quantification in porous media?",
+    "expected_chunk_id" : "W4406372229#c0",
+    "top5" : [ {
+      "rank" : 1,
+      "chunk_id" : "W4406372229#c0",
+      "doc_id" : "W4406372229",
+      "score" : 0.8247,
+      "title" : "Uncertainty quantification analysis in porous media using differential evolution McMC method with selection (DESk)"
+    }, {
+      "rank" : 2,
+      "chunk_id" : "W4406372229#c1",
+      "doc_id" : "W4406372229",
+      "score" : 0.6393,
+      "title" : "Uncertainty quantification analysis in porous media using differential evolution McMC method with selection (DESk)"
+    }, {
+      "rank" : 3,
+      "chunk_id" : "W4390905339#c0",
+      "doc_id" : "W4390905339",
+      "score" : 0.505,
+      "title" : "Adaptive Uncertainty-Penalized Model Selection for Data-Driven PDE Discovery"
+    }, {
+      "rank" : 4,
+      "chunk_id" : "W4399280141#c1",
+      "doc_id" : "W4399280141",
+      "score" : 0.4915,
+      "title" : "Uncertainty quantification for goal-oriented inverse problems via variational encoder-decoder networks"
+    }, {
+      "rank" : 5,
+      "chunk_id" : "W4403920662#c0",
+      "doc_id" : "W4403920662",
+      "score" : 0.461,
+      "title" : "Learning probability distributions of sensory inputs with Monte Carlo predictive coding"
+    } ]
+  }, {
+    "query_id" : "Q05",
+    "query" : "Which neural network architecture predicts plasma disruptions on ADITYA-U fusion time-series data on the fly?",
+    "expected_chunk_id" : "W4398254973#c0",
+    "top5" : [ {
+      "rank" : 1,
+      "chunk_id" : "W4398254973#c0",
+      "doc_id" : "W4398254973",
+      "score" : 0.8187,
+      "title" : "On-the-fly training architecture for a time-series neural network on ADITYA/ADITYA-U data"
+    }, {
+      "rank" : 2,
+      "chunk_id" : "W4404147548#c1",
+      "doc_id" : "W4404147548",
+      "score" : 0.5914,
+      "title" : "ST40 electromagnetic predictive studies supported by machine learning applied to experimental database"
+    }, {
+      "rank" : 3,
+      "chunk_id" : "W4392460446#c0",
+      "doc_id" : "W4392460446",
+      "score" : 0.5177,
+      "title" : "On learning latent dynamics of the AUG plasma state"
+    }, {
+      "rank" : 4,
+      "chunk_id" : "W4404147548#c0",
+      "doc_id" : "W4404147548",
+      "score" : 0.5131,
+      "title" : "ST40 electromagnetic predictive studies supported by machine learning applied to experimental database"
+    }, {
+      "rank" : 5,
+      "chunk_id" : "W4402883695#c0",
+      "doc_id" : "W4402883695",
+      "score" : 0.4972,
+      "title" : "Real-time equilibrium reconstruction by multi-task learning neural network based on HL-3 tokamak"
+    } ]
+  } ]
+}

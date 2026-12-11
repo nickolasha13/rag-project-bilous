@@ -1,0 +1,25 @@
+{"query_id":"Q01","query":"How are pairwise maximum entropy models evaluated on spiking activity of large cortical neuron populations?","relevant_chunk_id":"W4396574723#c0","doc_id":"W4396574723"}
+{"query_id":"Q02","query":"What limits the scaling of LHC CMS data processing software on 64-core AMD EPYC and 128-core ARM CPUs?","relevant_chunk_id":"W4396662088#c0","doc_id":"W4396662088"}
+{"query_id":"Q03","query":"How does EG-NAS prevent premature convergence to local optima in differentiable neural architecture search?","relevant_chunk_id":"W4393154517#c0","doc_id":"W4393154517"}
+{"query_id":"Q04","query":"How is differential evolution Markov chain Monte Carlo with selection used for uncertainty quantification in porous media?","relevant_chunk_id":"W4406372229#c0","doc_id":"W4406372229"}
+{"query_id":"Q05","query":"Which neural network architecture predicts plasma disruptions on ADITYA-U fusion time-series data on the fly?","relevant_chunk_id":"W4398254973#c0","doc_id":"W4398254973"}
+{"query_id":"Q06","query":"What hybrid TCN and linear architecture is used for forecasting chaotic time series?","relevant_chunk_id":"W4399177124#c0","doc_id":"W4399177124"}
+{"query_id":"Q07","query":"How do CNNs and traditional ICA compare for separating low-frequency time code multipath signals?","relevant_chunk_id":"W4405293926#c0","doc_id":"W4405293926"}
+{"query_id":"Q08","query":"Are machine learning interatomic potentials necessary for modeling bulk amorphous alumina compared to classical force fields?","relevant_chunk_id":"W4393851813#c0","doc_id":"W4393851813"}
+{"query_id":"Q09","query":"How does the compact MIRNet residual network forecast air temperature on low-power embedded hardware?","relevant_chunk_id":"W4396773905#c0","doc_id":"W4396773905"}
+{"query_id":"Q10","query":"How does AutoMPQ automate mixed-precision quantization bit-width search using a few-shot adapter?","relevant_chunk_id":"W4396753574#c0","doc_id":"W4396753574"}
+{"query_id":"Q11","query":"How does BaSFormer regularize sparse attention to reduce overfitting in transformers?","relevant_chunk_id":"W4392523542#c0","doc_id":"W4392523542"}
+{"query_id":"Q12","query":"What penalty mechanism enables out-of-distribution generalization in Invariant Decision Trees and Random Forests?","relevant_chunk_id":"W4393159720#c0","doc_id":"W4393159720"}
+{"query_id":"Q13","query":"How are dynamical systems methods used to analyze piecewise linear RNNs trained with reinforcement learning for context-dependent decision making?","relevant_chunk_id":"W4405110193#c0","doc_id":"W4405110193"}
+{"query_id":"Q14","query":"How does a self-organizing Type-2 fuzzy double-loop recurrent neural network control uncertain robotic nonlinear systems?","relevant_chunk_id":"W4396909860#c0","doc_id":"W4396909860"}
+{"query_id":"Q15","query":"How is a backpropagation neural network applied to forecast the GBP to USD currency exchange rate?","relevant_chunk_id":"W4401551097#c0","doc_id":"W4401551097"}
+{"query_id":"Q16","query":"What capacitor-reconfigured compute-in-memory macro accelerates both CNNs and transformers with high TOPS per watt?","relevant_chunk_id":"W4392746193#c0","doc_id":"W4392746193"}
+{"query_id":"Q17","query":"How do radial basis function networks compare to multilayer perceptrons for estimating building renovation costs in Greece?","relevant_chunk_id":"W4402129383#c0","doc_id":"W4402129383"}
+{"query_id":"Q18","query":"How are petrophysical constraints and dynamic expert weights integrated into a gated network stacking model for tight sandstone permeability?","relevant_chunk_id":"W4391842145#c1","doc_id":"W4391842145"}
+{"query_id":"Q19","query":"How do modular hierarchies with instruction and data read/write processes relate brain neuron activity to cognitive descriptions?","relevant_chunk_id":"W4392817885#c1","doc_id":"W4392817885"}
+{"query_id":"Q20","query":"How is tracking control used for compound synchronization of chaotic modified nonlinear Schrodinger equations?","relevant_chunk_id":"W4393074744#c1","doc_id":"W4393074744"}
+{"query_id":"Q21","query":"Which simulated EEG brain wave bands maximize information transfer and information storage in inhibitory and excitatory neuron populations?","relevant_chunk_id":"W4402266162#c1","doc_id":"W4402266162"}
+{"query_id":"Q22","query":"How does combining ARIMA with a Weighted Neighbourhood Average model perform on seasonal time series forecasting?","relevant_chunk_id":"W4393034267#c1","doc_id":"W4393034267"}
+{"query_id":"Q23","query":"What accuracy does EfficientPS-enhanced ORB feature matching achieve in multi-target scenes with 200 ORB parameters compared to standard ORB?","relevant_chunk_id":"W4403139848#c1","doc_id":"W4403139848"}
+{"query_id":"Q24","query":"How can ANFIS fuzzy regularization be added directly to a deep CNN loss function to optimize constrained models?","relevant_chunk_id":"W4400147135#c1","doc_id":"W4400147135"}
+{"query_id":"Q25","query":"What open research directions remain for semi-recursive Bernstein polynomial estimators of multidimensional distribution and regression functions?","relevant_chunk_id":"W4392560048#c1","doc_id":"W4392560048"}
