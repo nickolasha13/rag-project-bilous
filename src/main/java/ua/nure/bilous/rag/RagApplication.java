@@ -8,6 +8,7 @@ import tools.jackson.databind.ObjectMapper;
 import ua.nure.bilous.rag.cli.RagCliController;
 import ua.nure.bilous.rag.embedding.CorpusIndexer;
 import ua.nure.bilous.rag.evaluation.Lab4Evaluator;
+import ua.nure.bilous.rag.evaluation.Lab5Evaluator;
 import ua.nure.bilous.rag.evaluation.RetrievalEvaluator;
 import ua.nure.bilous.rag.ingestion.FixedSizeChunker;
 import ua.nure.bilous.rag.ingestion.IngestionPipeline;
@@ -29,11 +30,14 @@ public class RagApplication implements CommandLineRunner {
     private static final String DEFAULT_EVAL_SET = "tests/eval-set.jsonl";
     private static final String DEFAULT_EVAL_OUT = "reports/lab-3/retrieval-eval-results.json";
     private static final String DEFAULT_LAB4_OUT = "reports/lab-4/lab4-results.json";
+    private static final String DEFAULT_GOLD_SET = "tests/gold-set.jsonl";
+    private static final String DEFAULT_LAB5_OUT = "reports/lab-5/lab5-results.json";
 
     private final CorpusIndexer corpusIndexer;
     private final HybridRetriever hybridRetriever;
     private final RetrievalEvaluator retrievalEvaluator;
     private final Lab4Evaluator lab4Evaluator;
+    private final Lab5Evaluator lab5Evaluator;
     private final RagCliController cliController;
     private final ObjectMapper objectMapper;
 
@@ -48,6 +52,7 @@ public class RagApplication implements CommandLineRunner {
             HybridRetriever hybridRetriever,
             RetrievalEvaluator retrievalEvaluator,
             Lab4Evaluator lab4Evaluator,
+            Lab5Evaluator lab5Evaluator,
             RagCliController cliController,
             ObjectMapper objectMapper
     ) {
@@ -55,6 +60,7 @@ public class RagApplication implements CommandLineRunner {
         this.hybridRetriever = hybridRetriever;
         this.retrievalEvaluator = retrievalEvaluator;
         this.lab4Evaluator = lab4Evaluator;
+        this.lab5Evaluator = lab5Evaluator;
         this.cliController = cliController;
         this.objectMapper = objectMapper;
     }
@@ -89,8 +95,8 @@ public class RagApplication implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        if (args.length == 0) {
-            System.out.println("TRSShI OpenAlex RAG CLI. Commands: ingest | index | search | ask | eval-retrieval | eval-lab4");
+        if (args.length == 0 || args[0].startsWith("--") || "chat".equalsIgnoreCase(args[0])) {
+            cliController.runInteractiveRepl();
             return;
         }
         String cmd = args[0].toLowerCase();
@@ -137,6 +143,13 @@ public class RagApplication implements CommandLineRunner {
                 Map<String, Object> results = lab4Evaluator.runLab4Evaluation(evalPath, outPath);
                 System.out.println("Lab 4 evaluation complete. Saved to " + outPath);
                 System.out.println(objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(results.get("retriever_comparison_eval_set")));
+            }
+            case "eval-lab5" -> {
+                Path goldPath = Path.of(args.length > 1 && !args[1].startsWith("--") ? args[1] : DEFAULT_GOLD_SET);
+                Path outPath = Path.of(args.length > 2 && !args[2].startsWith("--") ? args[2] : DEFAULT_LAB5_OUT);
+                Map<String, Object> results = lab5Evaluator.runFullSuite(goldPath, outPath);
+                System.out.println("Lab 5 evaluation complete. Saved to " + outPath);
+                System.out.println(objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(results.get("gold_set_summary")));
             }
             default -> System.err.println("Unknown command: " + cmd);
         }

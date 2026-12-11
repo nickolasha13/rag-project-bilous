@@ -35,8 +35,13 @@
 │   ├── application.yml          # Конфігурація Spring Boot 4.2 + Spring AI 2.1 + ParadeDB + Ollama
 │   ├── docker-compose.yml       # Контейнер ParadeDB (PostgreSQL 18 + pgvector + pg_search)
 │   └── init-db.sql              # Ініціалізація розширень vector та pg_search
+├── data/
+│   └── processed/chunks.jsonl   # Очищений і чанкований корпус OpenAlex AI 2024 (5 995 чанків)
 ├── reports/
-│   └── lab-1/                   # Архітектурна діаграма та звіт до ЛР1
+│   └── lab-1/ .. lab-5/         # Звіти (.docx/.pdf), Data Card, графіки та JSON-журнали експериментів
+├── tests/
+│   ├── eval-set.jsonl           # Оцінювальний набір ЛР3–ЛР4 (25 пар)
+│   └── gold-set.jsonl           # Розширений золотий набір ЛР5 (36 пар)
 ├── src/
 │   └── main/java/ua/nure/bilous/rag/
 │       ├── RagApplication.java  # Точка входу CLI-застосунку
@@ -106,12 +111,23 @@
    mvn spring-boot:run -Dspring-boot.run.arguments="eval-retrieval --spring.config.additional-location=file:./config/application.yml"
    ```
 
-9. Повний end-to-end CLI-запит RAG (`hybrid` RRF + Ollama `gemma3:12b` + валідатор цитат, ЛР4):
+9. Інтерактивний режим CLI (запуск без аргументів у терміналі або через Run `RagApplication` в IntelliJ IDEA):
    ```sh
-   mvn spring-boot:run -Dspring-boot.run.arguments="ask 'How does BaSFormer regularize sparse attention to reduce overfitting in transformers?' --mode=hybrid --top-k=5 --json-out=reports/lab-4/sample-cli-output.json --spring.config.additional-location=file:./config/application.yml"
+   mvn -q spring-boot:run
+   ```
+   Після старту з'являється запрошення `rag [hybrid, k=5]> `, куди можна вводити запитання напряму (також підтримуються команди `/search <query>`, `/mode hybrid|dense|bm25`, `/topk <N>`, `/exit`).
+
+10. Одноразовий end-to-end CLI-запит RAG (`hybrid` RRF + Ollama `gemma3:12b` + валідатор цитат, ЛР4):
+   ```sh
+   mvn spring-boot:run -Dspring-boot.run.arguments="ask 'How does BaSFormer regularize sparse attention to reduce overfitting in transformers?' --mode=hybrid --top-k=5 --json-out=reports/lab-4/sample-cli-output.json"
    ```
 
-10. Порівняння Dense / BM25 (`pg_search`) / Hybrid RRF і прогін 7 демонстраційних RAG-запитів (ЛР4):
+11. Порівняння Dense / BM25 (`pg_search`) / Hybrid RRF і прогін 7 демонстраційних RAG-запитів (ЛР4):
    ```sh
-   mvn spring-boot:run -Dspring-boot.run.arguments="eval-lab4 --spring.config.additional-location=file:./config/application.yml"
+   mvn spring-boot:run -Dspring-boot.run.arguments="eval-lab4"
+   ```
+
+12. Повне тестування RAG-системи (золотий набір `tests/gold-set.jsonl`, CheckList, метаморфні тести, проби ін'єкції промпта, ЛР5):
+   ```sh
+   mvn spring-boot:run -Dspring-boot.run.arguments="eval-lab5"
    ```

@@ -43,3 +43,8 @@ rag:
     hnsw-m: 16
     hnsw-ef-construction: 64
     hnsw-ef-search: 80
+
+logging:
+  level:
+    io.netty.resolver.dns: OFF
+    ai.djl: WARN

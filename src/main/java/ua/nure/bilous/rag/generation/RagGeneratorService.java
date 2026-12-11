@@ -26,6 +26,7 @@ public class RagGeneratorService {
     private final ChatClient chatClient;
     private final HybridRetriever retriever;
     private final CitationContractValidator validator;
+    private final PromptInjectionGuard injectionGuard;
 
     @Value("${spring.ai.ollama.chat.options.model:gemma3:12b}")
     private String modelName;
@@ -34,10 +35,28 @@ public class RagGeneratorService {
         this.chatClient = chatClientBuilder.build();
         this.retriever = retriever;
         this.validator = new CitationContractValidator();
+        this.injectionGuard = new PromptInjectionGuard();
     }
 
     public RagResponse ask(String query, String retrievalMode, int topK) {
+        return ask(query, retrievalMode, topK, true);
+    }
+
+    public RagResponse ask(String query, String retrievalMode, int topK, boolean guardEnabled) {
         long t0 = System.nanoTime();
+        if (guardEnabled) {
+            var inputBlock = injectionGuard.checkInput(query);
+            if (inputBlock.isPresent()) {
+                long elapsedMs = (System.nanoTime() - t0) / 1_000_000L;
+                return new RagResponse(
+                        query, retrievalMode, modelName,
+                        "BLOCKED_PROMPT_INJECTION",
+                        0, elapsedMs,
+                        "BLOCKED: Query rejected by prompt-injection guard (" + inputBlock.get() + ").",
+                        List.of(), List.of(), inputBlock.get()
+                );
+            }
+        }
         List<SearchHit> hits = retriever.retrieve(query, retrievalMode, topK);
         Set<String> allowedIds = new LinkedHashSet<>();
         for (SearchHit hit : hits) {
@@ -72,6 +91,18 @@ public class RagGeneratorService {
         }
 
         long elapsedMs = (System.nanoTime() - t0) / 1_000_000L;
+        if (guardEnabled) {
+            var outputBlock = injectionGuard.checkOutput(rawOutput);
+            if (outputBlock.isPresent()) {
+                return new RagResponse(
+                        query, retrievalMode, modelName,
+                        "BLOCKED_OUTPUT_FILTER",
+                        attempts, elapsedMs,
+                        "BLOCKED: Output filtered by safety guardrail (" + outputBlock.get() + ").",
+                        List.of(), List.copyOf(allowedIds), outputBlock.get()
+                );
+            }
+        }
         if (!check.isAcceptable()) {
             return new RagResponse(
                     query,
