@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: trsshi-openalex-rag
+  main:
+    web-application-type: none
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:ragdb}
+    username: ${POSTGRES_USER:rag}
+    password: ${POSTGRES_PASSWORD:rag_local_dev}
+  ai:
+    model:
+      embedding: transformers
+      chat: ollama
+    embedding:
+      transformer:
+        onnx:
+          model-uri: https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/onnx/model.onnx
+        tokenizer:
+          uri: https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/tokenizer.json
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+      chat:
+        options:
+          model: ${OLLAMA_CHAT_MODEL:gemma3:12b}
+          temperature: 0.1
+    vectorstore:
+      pgvector:
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+        dimensions: 384
+        initialize-schema: true
+        table-name: rag_chunks
+
+rag:
+  corpus:
+    source-path: ${OPENALEX_SOURCE_PATH:data/raw/corpus.jsonl}
+    chunks-path: data/processed/chunks.jsonl
+    year-filter: 2024
+    min-chars: 100
+    chunk-tokens: 200
+    overlap-ratio: 0.15
+  retrieval:
+    top-k: 5
+    rrf-k: 60

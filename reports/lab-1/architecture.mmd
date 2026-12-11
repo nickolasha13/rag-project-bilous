@@ -1,0 +1,22 @@
+flowchart LR
+    subgraph OFFLINE["Офлайн-пайплайн індексації (ЛР2–ЛР3)"]
+        SRC[("OpenAlex AI 2024<br/>CC0 1.0, ~4 349 робіт")]
+        ING["1. Пайплайн прийому даних<br/>Очищення UTF-8/HTML, фільтр ≥100 симв.<br/>Чанкування 200 ток., overlap 15%"]
+        EMB["Сервіс ембедингів (Java ONNX)<br/>Spring AI Transformers<br/>all-MiniLM-L6-v2 (384d)"]
+        SRC -->|"raw JSONL"| ING
+        ING -->|"chunks.jsonl + метадані"| EMB
+    end
+
+    IDX[("2. Векторний та BM25 індекс<br/>PostgreSQL 18 (ParadeDB Docker)<br/>pgvector (HNSW) + pg_search (BM25)")]
+    EMB -->|"вектори 384d + текст + chunk_id"| IDX
+
+    subgraph ONLINE["Онлайн-пайплайн запиту (ЛР3–ЛР5)"]
+        CLI["5. Інтерфейс користувача (CLI)<br/>Java 21 / Spring Boot 4.2 / Spring AI 2.1<br/>Запит природною мовою → текст / JSON"]
+        RET["3. Гібридний ретривер<br/>Dense (pgvector) + Sparse (BM25)<br/>Reciprocal Rank Fusion (k = 60)"]
+        GEN["4. Модель генерації + Валідатор<br/>Ollama (gemma3:12b / qwen3:14b)<br/>Промпт із цитатами → перевірка chunk_id"]
+        CLI -->|"запит користувача"| RET
+        RET -->|"top-K чанків (3–5) + chunk_id"| GEN
+        GEN -->|"валідована відповідь + цитати / відмова"| CLI
+    end
+
+    RET <-->|"SQL: HNSW cosine + BM25"| IDX

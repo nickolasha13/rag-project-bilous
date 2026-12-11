@@ -1,0 +1,32 @@
+# Build & Java / Maven / Gradle
+target/
+build/
+.gradle/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+
+# IDE & OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Python (if auxiliary scripts/notebooks are used)
+.venv/
+__pycache__/
+*.pyc
+
+# Local secrets & environment
+.env
+.env.local
+application-local.yml
+application-local.properties
+
+# Large raw datasets & local Docker volumes (keep curated corpora <= 100 MB or use Git LFS)
+data/raw/
+docker-data/
+*.gz
+*.parquet
