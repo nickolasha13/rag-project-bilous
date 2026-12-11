@@ -80,12 +80,18 @@
    ollama pull qwen3:14b
    ```
 
-4. Компіляція проєкту Maven:
+4. Компіляція та запуск тестів Maven:
    ```sh
-   mvn clean compile
+   mvn test
    ```
 
-5. Запуск застосунку з конфігурацією з `config/application.yml`:
+5. Запуск пайплайна прийому, очищення та чанкування даних (ЛР2, офлайн-режим без БД):
+   ```sh
+   mvn spring-boot:run -Dspring-boot.run.arguments="ingest"
+   ```
+   Результат зберігається у `data/processed/chunks.jsonl` (4 349 документів -> 5 995 чанків, 7,22 МіБ), а Data Card у [reports/lab-2/data-card.md](reports/lab-2/data-card.md).
+
+6. Запуск застосунку з конфігурацією з `config/application.yml`:
    ```sh
    mvn spring-boot:run -Dspring-boot.run.arguments="--spring.config.additional-location=file:./config/application.yml"
    ```

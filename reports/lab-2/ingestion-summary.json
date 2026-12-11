@@ -1,0 +1,187 @@
+{
+  "source_file" : "data/raw/corpus.jsonl",
+  "output_chunks_file" : "data/processed/chunks.jsonl",
+  "output_chunks_bytes" : 7568147,
+  "target_year" : 2024,
+  "min_abstract_chars" : 100,
+  "min_ascii_ratio" : 0.95,
+  "chunk_size_words" : 200,
+  "overlap_words" : 30,
+  "total_raw_records_in_export" : 183927,
+  "year_matched_records" : 11175,
+  "dropped_missing_or_short" : 6824,
+  "dropped_non_english_ascii" : 2,
+  "dropped_duplicate_id" : 0,
+  "cleaned_documents" : 4349,
+  "docs_with_html_cleaned" : 253,
+  "total_chunks" : 5995,
+  "multi_chunk_documents" : 1589,
+  "avg_chunk_words" : 140.59,
+  "median_chunk_words" : 154,
+  "min_chunk_words" : 21,
+  "max_chunk_words" : 200,
+  "avg_chunk_chars" : 1000.44,
+  "top_20_words" : [ {
+    "word" : "neural",
+    "count" : 6261
+  }, {
+    "word" : "data",
+    "count" : 4907
+  }, {
+    "word" : "model",
+    "count" : 4781
+  }, {
+    "word" : "learning",
+    "count" : 4372
+  }, {
+    "word" : "network",
+    "count" : 4147
+  }, {
+    "word" : "networks",
+    "count" : 3590
+  }, {
+    "word" : "time",
+    "count" : 3300
+  }, {
+    "word" : "models",
+    "count" : 2796
+  }, {
+    "word" : "performance",
+    "count" : 2435
+  }, {
+    "word" : "accuracy",
+    "count" : 2036
+  }, {
+    "word" : "analysis",
+    "count" : 1885
+  }, {
+    "word" : "system",
+    "count" : 1771
+  }, {
+    "word" : "systems",
+    "count" : 1673
+  }, {
+    "word" : "training",
+    "count" : 1663
+  }, {
+    "word" : "algorithm",
+    "count" : 1653
+  }, {
+    "word" : "information",
+    "count" : 1505
+  }, {
+    "word" : "classification",
+    "count" : 1466
+  }, {
+    "word" : "deep",
+    "count" : 1434
+  }, {
+    "word" : "high",
+    "count" : 1389
+  }, {
+    "word" : "machine",
+    "count" : 1370
+  } ],
+  "html_cleaning_examples" : [ {
+    "doc_id" : "W4393032542",
+    "raw_snippet" : "The structural information is critical in image analysis as one of the most popular topics in the computational intelligence area. To capture the structural information of the given images, the nuclear-norm matrix regression (NMR) framework provides a natural way by successfully ...",
+    "cleaned_snippet" : "The structural information is critical in image analysis as one of the most popular topics in the computational intelligence area. To capture the structural information of the given images, the nuclear-norm matrix regression (NMR) framework provides a natural way by successfully ..."
+  }, {
+    "doc_id" : "W4402234122",
+    "raw_snippet" : "The thalamus acts as a gateway to the cortex, relaying information from the brainstem and spinal cord to cortical regions. Evidence suggests that thalamic networks play a role in pattern recognition by extracting key elements from sensory input. We propose that thalamic networks ...",
+    "cleaned_snippet" : "The thalamus acts as a gateway to the cortex, relaying information from the brainstem and spinal cord to cortical regions. Evidence suggests that thalamic networks play a role in pattern recognition by extracting key elements from sensory input. We propose that thalamic networks ..."
+  }, {
+    "doc_id" : "W4391941743",
+    "raw_snippet" : "A reliable long-term time-series forecaster is highly demanded in practice but comes across many challenges such as low computational and memory footprints as well as robustness against dynamic learning environments. This paper proposes Meta-Transformer Networks (MANTRA) to deal ...",
+    "cleaned_snippet" : "A reliable long-term time-series forecaster is highly demanded in practice but comes across many challenges such as low computational and memory footprints as well as robustness against dynamic learning environments. This paper proposes Meta-Transformer Networks (MANTRA) to deal ..."
+  }, {
+    "doc_id" : "W4392173222",
+    "raw_snippet" : "&lt;abstract&gt;&lt;p&gt;The global robust stability of uncertain delayed fuzzy cellular neural networks (UDFCNNs) was analyzed in this paper. The major results of this paper provided some new criteria for the existence and uniqueness of the equilibrium point of UDFCNN. Furthermo...",
+    "cleaned_snippet" : "The global robust stability of uncertain delayed fuzzy cellular neural networks (UDFCNNs) was analyzed in this paper. The major results of this paper provided some new criteria for the existence and uniqueness of the equilibrium point of UDFCNN. Furthermore, suitable Lyapunov-Kra..."
+  }, {
+    "doc_id" : "W4392909620",
+    "raw_snippet" : "The automatic speech quality assessment (SQA) has been extensively studied to predict the speech quality without time-consuming questionnaires. Recently, neural-based SQA models have been actively developed for speech samples produced by text-to-speech or voice conversion, with a...",
+    "cleaned_snippet" : "The automatic speech quality assessment (SQA) has been extensively studied to predict the speech quality without time-consuming questionnaires. Recently, neural-based SQA models have been actively developed for speech samples produced by text-to-speech or voice conversion, with a..."
+  } ],
+  "manual_audit_sample_10" : [ {
+    "doc_id" : "W4396792384",
+    "publication_date" : "2024-05-10",
+    "title" : "Integrating Unsupervised and Supervised ML Models for Analysis of Synthetic Data From VAE, GAN, and Clustering of Variables",
+    "had_html" : false,
+    "char_length" : 1116,
+    "word_count" : 158,
+    "text_preview" : "Integrating Unsupervised and Supervised ML Models for Analysis of Synthetic Data From VAE, GAN, and Clustering of Variables. Clustering of variables is a specialized approach for dimensionality reduction. This strategy is evaluated for data reduction with a Kaggle diabetes dataset. Since the original dataset is small, Generative Adversarial Networks (GAN) and Variational Autoencoders (VAE) are used to generate 100,00..."
+  }, {
+    "doc_id" : "W4399433367",
+    "publication_date" : "2024-03-30",
+    "title" : "NEURAL NETWORKS IN THE TASK OF GENRE CLASSIFICATION OF MUSICAL COMPOSITIONS",
+    "had_html" : false,
+    "char_length" : 982,
+    "word_count" : 143,
+    "text_preview" : "NEURAL NETWORKS IN THE TASK OF GENRE CLASSIFICATION OF MUSICAL COMPOSITIONS. This study investigates the application of neural networks in the task of classifying audio signals into ten different genres. The peculiarities of processing audio signals in the digital environment are examined, along with the relationship between Fourier transformation and spectrograms, and the characteristics of audio signals. Neural net..."
+  }, {
+    "doc_id" : "W4405374624",
+    "publication_date" : "2024-12-13",
+    "title" : "Control of Overfitting with Physics",
+    "had_html" : false,
+    "char_length" : 857,
+    "word_count" : 128,
+    "text_preview" : "Control of Overfitting with Physics. While there are many works on the applications of machine learning, not so many of them are trying to understand the theoretical justifications to explain their efficiency. In this work, overfitting control (or generalization property) in machine learning is explained using analogies from physics and biology. For stochastic gradient Langevin dynamics, we show that the Eyring formu..."
+  }, {
+    "doc_id" : "W4399693969",
+    "publication_date" : "2024-05-05",
+    "title" : "The Conduct of Statistical Models when Parameters are Perturbed From Their True Values",
+    "had_html" : false,
+    "char_length" : 711,
+    "word_count" : 107,
+    "text_preview" : "The Conduct of Statistical Models when Parameters are Perturbed From Their True Values. This paper aims to investigate the so-called non-linear properties of the skeleton of a non-linear autoregressive process, i.e., if . Setting the variance of , the skeleton of the process is obtained. Having fitted a self-exciting threshold autoregressive (SETAR) model to data and obtained a 95% confidence interval for parameters,..."
+  }, {
+    "doc_id" : "W4409773971",
+    "publication_date" : "2024-01-01",
+    "title" : "Characterizations and representations for the m-core-EP inverse",
+    "had_html" : false,
+    "char_length" : 736,
+    "word_count" : 106,
+    "text_preview" : "Characterizations and representations for the m-core-EP inverse. In this paper, we provide some characterizations and representations for the m-core-EP inverse. We give a relationship between the m-core-EP inverse and an invertible bordered matrix. Also, some charactizations for the m-core-EP inverse as an {2}-inverse with prescribed range and null space are presented. The Cramer?s rule for the solution of a singular..."
+  }, {
+    "doc_id" : "W4400950940",
+    "publication_date" : "2024-07-23",
+    "title" : "A Novel Bézier LSTM Model: A Case Study in Corn Analysis",
+    "had_html" : false,
+    "char_length" : 1496,
+    "word_count" : 206,
+    "text_preview" : "A Novel Bézier LSTM Model: A Case Study in Corn Analysis. Accurate prediction of agricultural product prices is instrumental in providing rational guidance for agricultural production planning and the development of the agricultural industry. By constructing an end-to-end agricultural product price prediction model, incorporating a segmented Bézier curve fitting algorithm and Long Short-Term Memory (LSTM) network, th..."
+  }, {
+    "doc_id" : "W4393024711",
+    "publication_date" : "2024-01-01",
+    "title" : "Quantitative fusion of NLP, fMRI, and EEG data : A mathematical model for decoding semantic processing in the brain",
+    "had_html" : false,
+    "char_length" : 1963,
+    "word_count" : 266,
+    "text_preview" : "Quantitative fusion of NLP, fMRI, and EEG data : A mathematical model for decoding semantic processing in the brain. This research introduces a novel mathematical model designed to integrate Natural Language Processing (NLP), functional Magnetic Resonance Imaging (fMRI), and Electroencephalography (EEG) data, aiming to decode the complex neural mechanisms of semantic processing in the human brain. By leveraging the c..."
+  }, {
+    "doc_id" : "W4393062418",
+    "publication_date" : "2024-01-18",
+    "title" : "An Analytical Comparison of Statistical and Machine Learning Approaches for Time Series Data Analysis",
+    "had_html" : false,
+    "char_length" : 1312,
+    "word_count" : 195,
+    "text_preview" : "An Analytical Comparison of Statistical and Machine Learning Approaches for Time Series Data Analysis. In recent times, intelligent system-based infrastructure has emerged exponentially and is growing rapidly. Smart building is one of the prominent applications of intelligent systems, which contain numerous sensors deployed at various locations. These sensors monitor the activity throughout and keep the occupants inf..."
+  }, {
+    "doc_id" : "W4401111681",
+    "publication_date" : "2024-07-30",
+    "title" : "Statistical Learning of Incidental Perceptual Regularities Induces Sensory Conditioned Cortical Responses",
+    "had_html" : false,
+    "char_length" : 2128,
+    "word_count" : 259,
+    "text_preview" : "Statistical Learning of Incidental Perceptual Regularities Induces Sensory Conditioned Cortical Responses. Statistical learning of sensory patterns can lead to predictive neural processes enhancing stimulus perception and enabling fast deviancy detection. Predictive processes have been extensively demonstrated when environmental statistical regularities are relevant to task execution. Preliminary evidence indicates t..."
+  }, {
+    "doc_id" : "W4400776956",
+    "publication_date" : "2024-07-18",
+    "title" : "Real-Time Data Processing: Frameworks, Machine Learning Integration, and Traffic Analysis Using Computer Vision",
+    "had_html" : false,
+    "char_length" : 555,
+    "word_count" : 71,
+    "text_preview" : "Real-Time Data Processing: Frameworks, Machine Learning Integration, and Traffic Analysis Using Computer Vision. Real-time data processing plays a vital role in modern applications, providing imme-diate insights across various domains. This paper reviews current frameworks, explores machine learning integration, and highlights challenges such as latency reduction and data security. Through a case study on real-time t..."
+  } ]
+}
