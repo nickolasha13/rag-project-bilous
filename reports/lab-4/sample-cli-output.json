@@ -1,0 +1,12 @@
+{
+  "query" : "How does BaSFormer regularize sparse attention to reduce overfitting in transformers?",
+  "retrieval_mode" : "hybrid",
+  "model" : "gemma3:12b",
+  "status" : "VALID",
+  "attempts" : 1,
+  "latency_ms" : 5332,
+  "answer" : "BaSFormer regularizes attention by introducing the K-regular graph constraint on self-attention connections, which replaces SoftMax with SparseMax in the attention transformation [W4392523542#c0]. This highlights influential and meaningful contexts while assigning zero attention scores to low-scoring connections [W4392523542#c0]. The K-regular graph constraint ensures that all tokens have an equal-sized receptive field to aggregate information, reducing the impact of individual biases [W4392523542#c0].",
+  "cited_chunk_ids" : [ "W4392523542#c0" ],
+  "retrieved_chunk_ids" : [ "W4392523542#c0", "W4392863822#c0", "W4393156510#c0", "W4393152562#c0", "W4394856085#c0" ],
+  "validation_note" : "All citations validated against retrieved chunks."
+}

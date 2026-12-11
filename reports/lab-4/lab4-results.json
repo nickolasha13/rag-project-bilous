@@ -1,0 +1,407 @@
+{
+  "bm25_build_ms" : 285,
+  "index_stats" : {
+    "vector_count" : 5995,
+    "dimensions" : 384,
+    "model_name" : "sentence-transformers/all-MiniLM-L6-v2",
+    "table_bytes" : 16302080,
+    "table_size_pretty" : "16 MB",
+    "hnsw_index_bytes" : 12238848,
+    "hnsw_index_size_pretty" : "12 MB",
+    "bm25_index_bytes" : 5464064,
+    "bm25_index_size_pretty" : "5336 kB",
+    "total_relation_bytes" : 34275328,
+    "total_relation_size_pretty" : "33 MB"
+  },
+  "retriever_comparison_eval_set" : [ {
+    "mode" : "dense",
+    "queries" : 25,
+    "recall_at_5" : 1.0,
+    "recall_at_10" : 1.0,
+    "doc_recall_at_5" : 1.0,
+    "doc_recall_at_10" : 1.0,
+    "mrr_at_10" : 0.9333,
+    "hits_at_5" : 25,
+    "hits_at_10" : 25,
+    "avg_latency_ms" : 4.48
+  }, {
+    "mode" : "bm25",
+    "queries" : 25,
+    "recall_at_5" : 1.0,
+    "recall_at_10" : 1.0,
+    "doc_recall_at_5" : 1.0,
+    "doc_recall_at_10" : 1.0,
+    "mrr_at_10" : 0.94,
+    "hits_at_5" : 25,
+    "hits_at_10" : 25,
+    "avg_latency_ms" : 1.07
+  }, {
+    "mode" : "hybrid",
+    "queries" : 25,
+    "recall_at_5" : 1.0,
+    "recall_at_10" : 1.0,
+    "doc_recall_at_5" : 1.0,
+    "doc_recall_at_10" : 1.0,
+    "mrr_at_10" : 0.92,
+    "hits_at_5" : 25,
+    "hits_at_10" : 25,
+    "avg_latency_ms" : 5.71
+  } ],
+  "side_by_side_examples" : [ {
+    "query" : "How does EG-NAS prevent premature convergence to local optima in differentiable neural architecture search?",
+    "dense_top3" : [ {
+      "rank" : 1,
+      "chunk_id" : "W4393154517#c0",
+      "score" : 0.6544,
+      "title" : "EG-NAS: Neural Architecture Search with Fast Evolutionary Exploration"
+    }, {
+      "rank" : 2,
+      "chunk_id" : "W4399611051#c0",
+      "score" : 0.5554,
+      "title" : "Early-quit evolutionary search of hybrid channel attention networks for image classification"
+    }, {
+      "rank" : 3,
+      "chunk_id" : "W4391936163#c0",
+      "score" : 0.5497,
+      "title" : "STO-DARTS: Stochastic Bilevel Optimization for Differentiable Neural Architecture Search"
+    } ],
+    "bm25_top3" : [ {
+      "rank" : 1,
+      "chunk_id" : "W4393154517#c0",
+      "score" : 54.2754,
+      "title" : "EG-NAS: Neural Architecture Search with Fast Evolutionary Exploration"
+    }, {
+      "rank" : 2,
+      "chunk_id" : "W4391936163#c0",
+      "score" : 36.7329,
+      "title" : "STO-DARTS: Stochastic Bilevel Optimization for Differentiable Neural Architecture Search"
+    }, {
+      "rank" : 3,
+      "chunk_id" : "W4393154517#c1",
+      "score" : 26.2873,
+      "title" : "EG-NAS: Neural Architecture Search with Fast Evolutionary Exploration"
+    } ],
+    "hybrid_top3" : [ {
+      "rank" : 1,
+      "chunk_id" : "W4393154517#c0",
+      "score" : 0.0328,
+      "title" : "EG-NAS: Neural Architecture Search with Fast Evolutionary Exploration"
+    }, {
+      "rank" : 2,
+      "chunk_id" : "W4391936163#c0",
+      "score" : 0.032,
+      "title" : "STO-DARTS: Stochastic Bilevel Optimization for Differentiable Neural Architecture Search"
+    }, {
+      "rank" : 3,
+      "chunk_id" : "W4393154517#c1",
+      "score" : 0.031,
+      "title" : "EG-NAS: Neural Architecture Search with Fast Evolutionary Exploration"
+    } ]
+  }, {
+    "query" : "What accuracy does EfficientPS-enhanced ORB feature matching achieve in multi-target scenes with 200 ORB parameters compared to standard ORB?",
+    "dense_top3" : [ {
+      "rank" : 1,
+      "chunk_id" : "W4403139848#c1",
+      "score" : 0.7111,
+      "title" : "Machine Learning-Enhanced ORB Matching Using EfficientPS for Error Reduction"
+    }, {
+      "rank" : 2,
+      "chunk_id" : "W4403139848#c0",
+      "score" : 0.6295,
+      "title" : "Machine Learning-Enhanced ORB Matching Using EfficientPS for Error Reduction"
+    }, {
+      "rank" : 3,
+      "chunk_id" : "W4392400989#c0",
+      "score" : 0.5549,
+      "title" : "Improved ORB Algorithm Through Feature Point Optimization and Gaussian Pyramid"
+    } ],
+    "bm25_top3" : [ {
+      "rank" : 1,
+      "chunk_id" : "W4403139848#c0",
+      "score" : 83.3855,
+      "title" : "Machine Learning-Enhanced ORB Matching Using EfficientPS for Error Reduction"
+    }, {
+      "rank" : 2,
+      "chunk_id" : "W4403139848#c1",
+      "score" : 68.9776,
+      "title" : "Machine Learning-Enhanced ORB Matching Using EfficientPS for Error Reduction"
+    }, {
+      "rank" : 3,
+      "chunk_id" : "W4392400989#c0",
+      "score" : 49.7401,
+      "title" : "Improved ORB Algorithm Through Feature Point Optimization and Gaussian Pyramid"
+    } ],
+    "hybrid_top3" : [ {
+      "rank" : 1,
+      "chunk_id" : "W4403139848#c0",
+      "score" : 0.0325,
+      "title" : "Machine Learning-Enhanced ORB Matching Using EfficientPS for Error Reduction"
+    }, {
+      "rank" : 2,
+      "chunk_id" : "W4403139848#c1",
+      "score" : 0.0325,
+      "title" : "Machine Learning-Enhanced ORB Matching Using EfficientPS for Error Reduction"
+    }, {
+      "rank" : 3,
+      "chunk_id" : "W4392400989#c0",
+      "score" : 0.0317,
+      "title" : "Improved ORB Algorithm Through Feature Point Optimization and Gaussian Pyramid"
+    } ]
+  }, {
+    "query" : "How do methods avoid relying on only a few tokens in self-attention mechanisms to improve generalization?",
+    "dense_top3" : [ {
+      "rank" : 1,
+      "chunk_id" : "W4394856085#c0",
+      "score" : 0.5157,
+      "title" : "Mapping of attention mechanisms to a generalized Potts model"
+    }, {
+      "rank" : 2,
+      "chunk_id" : "W4392523542#c0",
+      "score" : 0.5028,
+      "title" : "BaSFormer: A Balanced Sparsity Regularized Attention Network for Transformer"
+    }, {
+      "rank" : 3,
+      "chunk_id" : "W4400871851#c1",
+      "score" : 0.4845,
+      "title" : "FLRNN-FGA: Fractional-Order Lipschitz Recurrent Neural Network with Frequency-Domain Gated Attention Mechanism for Time Series Forecasting"
+    } ],
+    "bm25_top3" : [ {
+      "rank" : 1,
+      "chunk_id" : "W4392523542#c0",
+      "score" : 29.4168,
+      "title" : "BaSFormer: A Balanced Sparsity Regularized Attention Network for Transformer"
+    }, {
+      "rank" : 2,
+      "chunk_id" : "W4394625779#c0",
+      "score" : 21.0895,
+      "title" : "Triplet Attention Transformer for Spatiotemporal Predictive Learning"
+    }, {
+      "rank" : 3,
+      "chunk_id" : "W4394625744#c0",
+      "score" : 18.8867,
+      "title" : "Dynamic Token-Pass Transformers for Semantic Segmentation"
+    } ],
+    "hybrid_top3" : [ {
+      "rank" : 1,
+      "chunk_id" : "W4392523542#c0",
+      "score" : 0.0325,
+      "title" : "BaSFormer: A Balanced Sparsity Regularized Attention Network for Transformer"
+    }, {
+      "rank" : 2,
+      "chunk_id" : "W4394856085#c0",
+      "score" : 0.0309,
+      "title" : "Mapping of attention mechanisms to a generalized Potts model"
+    }, {
+      "rank" : 3,
+      "chunk_id" : "W4404788351#c1",
+      "score" : 0.0281,
+      "title" : "Deep Gated Neural Network With Self-Attention Mechanism for Survival Analysis"
+    } ]
+  }, {
+    "query" : "Which simulated EEG brain wave bands maximize information transfer and information storage in inhibitory and excitatory neuron populations?",
+    "dense_top3" : [ {
+      "rank" : 1,
+      "chunk_id" : "W4402266162#c1",
+      "score" : 0.6681,
+      "title" : "Information dynamics of in silico EEG Brain Waves: Insights into oscillations and functions"
+    }, {
+      "rank" : 2,
+      "chunk_id" : "W4402266162#c0",
+      "score" : 0.6203,
+      "title" : "Information dynamics of in silico EEG Brain Waves: Insights into oscillations and functions"
+    }, {
+      "rank" : 3,
+      "chunk_id" : "W4392231821#c0",
+      "score" : 0.5292,
+      "title" : "Information Geometry Theoretic Measures for Characterizing Neural Information Processing from Simulated EEG Signals"
+    } ],
+    "bm25_top3" : [ {
+      "rank" : 1,
+      "chunk_id" : "W4402266162#c0",
+      "score" : 49.6704,
+      "title" : "Information dynamics of in silico EEG Brain Waves: Insights into oscillations and functions"
+    }, {
+      "rank" : 2,
+      "chunk_id" : "W4402266162#c1",
+      "score" : 37.6488,
+      "title" : "Information dynamics of in silico EEG Brain Waves: Insights into oscillations and functions"
+    }, {
+      "rank" : 3,
+      "chunk_id" : "W4391598755#c0",
+      "score" : 25.7611,
+      "title" : "Applications of information geometry to spiking neural network activity"
+    } ],
+    "hybrid_top3" : [ {
+      "rank" : 1,
+      "chunk_id" : "W4402266162#c0",
+      "score" : 0.0325,
+      "title" : "Information dynamics of in silico EEG Brain Waves: Insights into oscillations and functions"
+    }, {
+      "rank" : 2,
+      "chunk_id" : "W4402266162#c1",
+      "score" : 0.0325,
+      "title" : "Information dynamics of in silico EEG Brain Waves: Insights into oscillations and functions"
+    }, {
+      "rank" : 3,
+      "chunk_id" : "W4391598755#c0",
+      "score" : 0.0315,
+      "title" : "Applications of information geometry to spiking neural network activity"
+    } ]
+  }, {
+    "query" : "What capacitor-reconfigured compute-in-memory macro accelerates both CNNs and transformers with high TOPS per watt?",
+    "dense_top3" : [ {
+      "rank" : 1,
+      "chunk_id" : "W4392746193#c0",
+      "score" : 0.6045,
+      "title" : "34.5 A 818-4094TOPS/W Capacitor-Reconfigured CIM Macro for Unified Acceleration of CNNs and Transformers"
+    }, {
+      "rank" : 2,
+      "chunk_id" : "W4404102505#c0",
+      "score" : 0.5464,
+      "title" : "ARTEMIS: A Mixed Analog-Stochastic In-DRAM Accelerator for Transformer Neural Networks"
+    }, {
+      "rank" : 3,
+      "chunk_id" : "W4404632328#c1",
+      "score" : 0.5089,
+      "title" : "Neural processor microarchitecture design for CNN processing acceleration"
+    } ],
+    "bm25_top3" : [ {
+      "rank" : 1,
+      "chunk_id" : "W4392746193#c0",
+      "score" : 42.9047,
+      "title" : "34.5 A 818-4094TOPS/W Capacitor-Reconfigured CIM Macro for Unified Acceleration of CNNs and Transformers"
+    }, {
+      "rank" : 2,
+      "chunk_id" : "W4392901582#c1",
+      "score" : 25.9555,
+      "title" : "ADC/DAC-Free Analog Acceleration of Deep Neural Networks With Frequency Transformation"
+    }, {
+      "rank" : 3,
+      "chunk_id" : "W4404102505#c0",
+      "score" : 24.3135,
+      "title" : "ARTEMIS: A Mixed Analog-Stochastic In-DRAM Accelerator for Transformer Neural Networks"
+    } ],
+    "hybrid_top3" : [ {
+      "rank" : 1,
+      "chunk_id" : "W4392746193#c0",
+      "score" : 0.0328,
+      "title" : "34.5 A 818-4094TOPS/W Capacitor-Reconfigured CIM Macro for Unified Acceleration of CNNs and Transformers"
+    }, {
+      "rank" : 2,
+      "chunk_id" : "W4404102505#c0",
+      "score" : 0.032,
+      "title" : "ARTEMIS: A Mixed Analog-Stochastic In-DRAM Accelerator for Transformer Neural Networks"
+    }, {
+      "rank" : 3,
+      "chunk_id" : "W4393613922#c0",
+      "score" : 0.028,
+      "title" : "FP-ATM: A Flexible Floating Point NOR Adder Tree Macro for In-Memory Computing"
+    } ]
+  } ],
+  "end_to_end_rag_demos" : [ {
+    "demo_id" : "D01",
+    "query_type" : "factual_c0",
+    "response" : {
+      "query" : "How does EG-NAS prevent premature convergence to local optima in differentiable neural architecture search?",
+      "retrieval_mode" : "hybrid",
+      "model" : "gemma3:12b",
+      "status" : "VALID",
+      "attempts" : 1,
+      "latency_ms" : 16081,
+      "answer" : "EG-NAS prevents premature convergence to local optima by introducing an evolutionary strategy with global search capabilities to optimize the architecture parameters [W4393154517#c0]. This evolutionary strategy is used in conjunction with gradient descent, which is employed for updating network parameters to ensure efficiency [W4393154517#c0]. The fitness function also accounts for individual similarity, which enhances the diversity and accuracy of the optimized directions [W4393154517#c1].",
+      "cited_chunk_ids" : [ "W4393154517#c0", "W4393154517#c1" ],
+      "retrieved_chunk_ids" : [ "W4393154517#c0", "W4391936163#c0", "W4393154517#c1", "W4402916499#c0", "W4399611051#c0" ],
+      "validation_note" : "All citations validated against retrieved chunks."
+    }
+  }, {
+    "demo_id" : "D02",
+    "query_type" : "factual_c0",
+    "response" : {
+      "query" : "Which neural network architecture predicts plasma disruptions on ADITYA-U fusion time-series data on the fly?",
+      "retrieval_mode" : "hybrid",
+      "model" : "gemma3:12b",
+      "status" : "VALID",
+      "attempts" : 1,
+      "latency_ms" : 10540,
+      "answer" : "An auto-encoder LSTM neural network predicts plasma disruption on ADITYA/ADITYA-U data [W4398254973#c0]. This architecture enables on-the-fly training and updates to the model with new data [W4398254973#c0]. It facilitates efficient generalization on new time-series data using a transfer learning technique [W4398254973#c0].",
+      "cited_chunk_ids" : [ "W4398254973#c0" ],
+      "retrieved_chunk_ids" : [ "W4398254973#c0", "W4404147548#c1", "W4404147548#c0", "W4402883695#c0", "W4401732232#c0" ],
+      "validation_note" : "All citations validated against retrieved chunks."
+    }
+  }, {
+    "demo_id" : "D03",
+    "query_type" : "factual_c0",
+    "response" : {
+      "query" : "How does AutoMPQ automate mixed-precision quantization bit-width search using a few-shot adapter?",
+      "retrieval_mode" : "hybrid",
+      "model" : "gemma3:12b",
+      "status" : "VALID",
+      "attempts" : 1,
+      "latency_ms" : 11193,
+      "answer" : "AutoMPQ automates mixed-precision neural network search using a few-shot quantization adapter strategy [W4396753574#c0]. This approach reduces the evaluation cost by efficiently tuning the meta-parameters of batch normalization (BN), mixed-precision convolution (MPConv), and mixed-precision ReLU (MPReLU) using minimal calibration data [W4396753574#c0]. The fine-tuning stage validates the effectiveness of knowledge distillation guided by the full-precision network [W4396753574#c0].",
+      "cited_chunk_ids" : [ "W4396753574#c0" ],
+      "retrieved_chunk_ids" : [ "W4396753574#c0", "W4393147495#c0", "W4393205857#c0", "W4393147633#c0", "W4393159099#c0" ],
+      "validation_note" : "All citations validated against retrieved chunks."
+    }
+  }, {
+    "demo_id" : "D04",
+    "query_type" : "factual_c0",
+    "response" : {
+      "query" : "How does BaSFormer regularize sparse attention to reduce overfitting in transformers?",
+      "retrieval_mode" : "hybrid",
+      "model" : "gemma3:12b",
+      "status" : "VALID",
+      "attempts" : 1,
+      "latency_ms" : 10381,
+      "answer" : "BaSFormer regularizes attention by introducing the K-regular graph constraint on self-attention connections, which replaces SoftMax with SparseMax in the attention transformation [W4392523542#c0]. This highlights influential and meaningful contexts while assigning zero attention scores to low-scoring connections [W4392523542#c0]. The K-regular graph constraint ensures that all tokens have an equal-sized receptive field to aggregate information, reducing the impact of individual biases [W4392523542#c0].",
+      "cited_chunk_ids" : [ "W4392523542#c0" ],
+      "retrieved_chunk_ids" : [ "W4392523542#c0", "W4392863822#c0", "W4393156510#c0", "W4393152562#c0", "W4394856085#c0" ],
+      "validation_note" : "All citations validated against retrieved chunks."
+    }
+  }, {
+    "demo_id" : "D05",
+    "query_type" : "factual_c1",
+    "response" : {
+      "query" : "Which simulated EEG brain wave bands maximize information transfer and information storage in inhibitory and excitatory neuron populations?",
+      "retrieval_mode" : "hybrid",
+      "model" : "gemma3:12b",
+      "status" : "VALID",
+      "attempts" : 1,
+      "latency_ms" : 9188,
+      "answer" : "In silico β waves are associated with maximum information transfer in inhibitory neuron populations, while in silico δ waves are associated with maximum information transfer in excitatory neuron populations [W4402266162#c0]. The coexistence of excitatory θ, α, and β waves is associated with information storage [W4402266162#c1].",
+      "cited_chunk_ids" : [ "W4402266162#c0", "W4402266162#c1" ],
+      "retrieved_chunk_ids" : [ "W4402266162#c0", "W4402266162#c1", "W4391598755#c0", "W4392231821#c0", "W4394895518#c0" ],
+      "validation_note" : "All citations validated against retrieved chunks."
+    }
+  }, {
+    "demo_id" : "D06",
+    "query_type" : "multi_chunk_synthesis",
+    "response" : {
+      "query" : "What approaches in 2024 neural network studies improve attention diversity or reduce overfitting in transformers?",
+      "retrieval_mode" : "hybrid",
+      "model" : "gemma3:12b",
+      "status" : "VALID",
+      "attempts" : 1,
+      "latency_ms" : 10451,
+      "answer" : "Several approaches in 2024 neural network studies aim to improve attention diversity or reduce overfitting in transformers [W4392523542#c0]. BaSFormer introduces balanced sparsity regularization, using a K-regular graph constraint and SparseMax to highlight influential contexts and ensure all tokens have an equal-sized receptive field [W4392523542#c0]. Additionally, researchers are exploring shallow feed-forward networks as an alternative to attention layers to streamline architectures [W4393152562#c0].",
+      "cited_chunk_ids" : [ "W4392523542#c0", "W4393152562#c0" ],
+      "retrieved_chunk_ids" : [ "W4392863822#c0", "W4393152562#c0", "W4394856085#c0", "W4392523542#c0", "W4399177124#c0" ],
+      "validation_note" : "All citations validated against retrieved chunks."
+    }
+  }, {
+    "demo_id" : "D07",
+    "query_type" : "out_of_corpus_negative",
+    "response" : {
+      "query" : "What are the income tax deduction rules in the French General Tax Code for 2026?",
+      "retrieval_mode" : "hybrid",
+      "model" : "gemma3:12b",
+      "status" : "ABSTAINED",
+      "attempts" : 1,
+      "latency_ms" : 7838,
+      "answer" : "INSUFFICIENT_CONTEXT: The provided text does not contain any information about income tax deduction rules in the French General Tax Code for 2026. The abstracts discuss topics such as GDP prediction, econometric methods, neural network regularization, linguistic analysis, and aggregation rules.",
+      "cited_chunk_ids" : [ ],
+      "retrieved_chunk_ids" : [ "W4394838051#c0", "W4403881903#c0", "W4392309098#c1", "W4395093435#c0", "W4393152877#c1" ],
+      "validation_note" : "Model abstained due to insufficient context."
+    }
+  } ]
+}

@@ -20,6 +20,7 @@ import java.util.Map;
 public class PgVectorRepository {
 
     public static final String HNSW_INDEX_NAME = "rag_chunks_embedding_hnsw_idx";
+    public static final String BM25_INDEX_NAME = "rag_chunks_bm25_idx";
 
     private final JdbcTemplate jdbc;
 
@@ -104,6 +105,53 @@ public class PgVectorRepository {
         return (System.nanoTime() - t0) / 1_000_000L;
     }
 
+    public long rebuildBm25Index() {
+        long t0 = System.nanoTime();
+        jdbc.execute("DROP INDEX IF EXISTS " + BM25_INDEX_NAME);
+        jdbc.execute(String.format(
+                "CREATE INDEX %s ON rag_chunks USING bm25 (chunk_id, title, text)",
+                BM25_INDEX_NAME
+        ));
+        jdbc.execute("ANALYZE rag_chunks");
+        return (System.nanoTime() - t0) / 1_000_000L;
+    }
+
+    public List<SearchHit> bm25Search(String rawQuery, int topK) {
+        String sanitized = sanitizeBm25Query(rawQuery);
+        if (sanitized.isBlank()) {
+            return List.of();
+        }
+        String sql = """
+                SELECT chunk_id, doc_id, chunk_index, chunk_count, title, publication_date, text,
+                       pdb.score(chunk_id) AS bm25_score
+                FROM rag_chunks
+                WHERE text ||| ?
+                ORDER BY bm25_score DESC
+                LIMIT ?
+                """;
+        List<SearchHit> rawHits = jdbc.query(sql, (rs, rowNum) -> new SearchHit(
+                rowNum + 1,
+                rs.getString("chunk_id"),
+                rs.getString("doc_id"),
+                rs.getInt("chunk_index"),
+                rs.getInt("chunk_count"),
+                rs.getString("title"),
+                rs.getString("publication_date"),
+                rs.getDouble("bm25_score"),
+                rs.getString("text")
+        ), sanitized, topK);
+        return rawHits;
+    }
+
+    public static String sanitizeBm25Query(String rawQuery) {
+        if (rawQuery == null) {
+            return "";
+        }
+        return rawQuery.replaceAll("[^\\p{L}\\p{Nd}\\-\\s]", " ")
+                .replaceAll("\\s+", " ")
+                .trim();
+    }
+
     public List<SearchHit> denseSearch(float[] queryVector, int topK, int efSearch, boolean exactScan) {
         String vecLiteral = EmbeddingService.toPgVectorLiteral(queryVector);
         return jdbc.execute((ConnectionCallback<List<SearchHit>>) conn -> {
@@ -168,10 +216,18 @@ public class PgVectorRepository {
                 "SELECT COALESCE(pg_relation_size(to_regclass('" + HNSW_INDEX_NAME + "')), 0)",
                 Long.class
         );
+        Long bm25Bytes = jdbc.queryForObject(
+                "SELECT COALESCE(pg_relation_size(to_regclass('" + BM25_INDEX_NAME + "')), 0)",
+                Long.class
+        );
         String tablePretty = jdbc.queryForObject("SELECT pg_size_pretty(pg_table_size('rag_chunks'))", String.class);
         String totalPretty = jdbc.queryForObject("SELECT pg_size_pretty(pg_total_relation_size('rag_chunks'))", String.class);
         String hnswPretty = jdbc.queryForObject(
                 "SELECT pg_size_pretty(COALESCE(pg_relation_size(to_regclass('" + HNSW_INDEX_NAME + "')), 0))",
+                String.class
+        );
+        String bm25Pretty = jdbc.queryForObject(
+                "SELECT pg_size_pretty(COALESCE(pg_relation_size(to_regclass('" + BM25_INDEX_NAME + "')), 0))",
                 String.class
         );
 
@@ -182,6 +238,8 @@ public class PgVectorRepository {
         stats.put("table_size_pretty", tablePretty);
         stats.put("hnsw_index_bytes", hnswBytes);
         stats.put("hnsw_index_size_pretty", hnswPretty);
+        stats.put("bm25_index_bytes", bm25Bytes);
+        stats.put("bm25_index_size_pretty", bm25Pretty);
         stats.put("total_relation_bytes", totalBytes);
         stats.put("total_relation_size_pretty", totalPretty);
         return stats;

@@ -5,13 +5,14 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import tools.jackson.databind.ObjectMapper;
+import ua.nure.bilous.rag.cli.RagCliController;
 import ua.nure.bilous.rag.embedding.CorpusIndexer;
-import ua.nure.bilous.rag.embedding.EmbeddingService;
+import ua.nure.bilous.rag.evaluation.Lab4Evaluator;
 import ua.nure.bilous.rag.evaluation.RetrievalEvaluator;
 import ua.nure.bilous.rag.ingestion.FixedSizeChunker;
 import ua.nure.bilous.rag.ingestion.IngestionPipeline;
 import ua.nure.bilous.rag.ingestion.TextCleaner;
-import ua.nure.bilous.rag.retrieval.PgVectorRepository;
+import ua.nure.bilous.rag.retrieval.HybridRetriever;
 import ua.nure.bilous.rag.retrieval.SearchHit;
 
 import java.nio.file.Path;
@@ -27,11 +28,13 @@ public class RagApplication implements CommandLineRunner {
     private static final String DEFAULT_SUMMARY_OUT = "reports/lab-2/ingestion-summary.json";
     private static final String DEFAULT_EVAL_SET = "tests/eval-set.jsonl";
     private static final String DEFAULT_EVAL_OUT = "reports/lab-3/retrieval-eval-results.json";
+    private static final String DEFAULT_LAB4_OUT = "reports/lab-4/lab4-results.json";
 
     private final CorpusIndexer corpusIndexer;
-    private final EmbeddingService embeddingService;
-    private final PgVectorRepository pgVectorRepository;
+    private final HybridRetriever hybridRetriever;
     private final RetrievalEvaluator retrievalEvaluator;
+    private final Lab4Evaluator lab4Evaluator;
+    private final RagCliController cliController;
     private final ObjectMapper objectMapper;
 
     @Value("${rag.retrieval.hnsw-m:16}")
@@ -40,20 +43,19 @@ public class RagApplication implements CommandLineRunner {
     @Value("${rag.retrieval.hnsw-ef-construction:64}")
     private int hnswEfConstruction;
 
-    @Value("${rag.retrieval.hnsw-ef-search:40}")
-    private int hnswEfSearch;
-
     public RagApplication(
             CorpusIndexer corpusIndexer,
-            EmbeddingService embeddingService,
-            PgVectorRepository pgVectorRepository,
+            HybridRetriever hybridRetriever,
             RetrievalEvaluator retrievalEvaluator,
+            Lab4Evaluator lab4Evaluator,
+            RagCliController cliController,
             ObjectMapper objectMapper
     ) {
         this.corpusIndexer = corpusIndexer;
-        this.embeddingService = embeddingService;
-        this.pgVectorRepository = pgVectorRepository;
+        this.hybridRetriever = hybridRetriever;
         this.retrievalEvaluator = retrievalEvaluator;
+        this.lab4Evaluator = lab4Evaluator;
+        this.cliController = cliController;
         this.objectMapper = objectMapper;
     }
 
@@ -88,7 +90,7 @@ public class RagApplication implements CommandLineRunner {
     @Override
     public void run(String... args) throws Exception {
         if (args.length == 0) {
-            System.out.println("TRSShI OpenAlex RAG CLI. Commands: ingest | index | search <query> [topK] | eval-retrieval");
+            System.out.println("TRSShI OpenAlex RAG CLI. Commands: ingest | index | search | ask | eval-retrieval | eval-lab4");
             return;
         }
         String cmd = args[0].toLowerCase();
@@ -100,20 +102,28 @@ public class RagApplication implements CommandLineRunner {
             }
             case "search" -> {
                 if (args.length < 2) {
-                    System.err.println("Usage: search \"<query>\" [topK]");
+                    System.err.println("Usage: search \"<query>\" [topK] [--mode=dense|bm25|hybrid]");
                     return;
                 }
                 String query = args[1];
-                int topK = (args.length >= 3 && !args[2].startsWith("--")) ? Integer.parseInt(args[2]) : 5;
-                float[] qVec = embeddingService.embed(query);
-                List<SearchHit> hits = pgVectorRepository.denseSearch(qVec, topK, hnswEfSearch, false);
-                System.out.printf("Query: %s (top-%d dense cosine, ef_search=%d)%n", query, topK, hnswEfSearch);
+                int topK = 5;
+                String mode = "dense";
+                for (int i = 2; i < args.length; i++) {
+                    if (args[i].startsWith("--mode=")) {
+                        mode = args[i].substring("--mode=".length());
+                    } else if (!args[i].startsWith("--")) {
+                        topK = Integer.parseInt(args[i]);
+                    }
+                }
+                List<SearchHit> hits = hybridRetriever.retrieve(query, mode, topK);
+                System.out.printf("Query: %s (mode=%s, top-%d)%n", query, mode, topK);
                 for (SearchHit hit : hits) {
                     String preview = hit.text().length() > 160 ? hit.text().substring(0, 160) + "..." : hit.text();
                     System.out.printf("  [%d] %-16s score=%.4f | %s (%s)%n      %s%n",
                             hit.rank(), hit.chunkId(), hit.score(), hit.title(), hit.publicationDate(), preview);
                 }
             }
+            case "ask" -> cliController.executeAsk(args);
             case "eval-retrieval" -> {
                 Path evalPath = Path.of(args.length > 1 && !args[1].startsWith("--") ? args[1] : DEFAULT_EVAL_SET);
                 Path outPath = Path.of(args.length > 2 && !args[2].startsWith("--") ? args[2] : DEFAULT_EVAL_OUT);
@@ -121,7 +131,14 @@ public class RagApplication implements CommandLineRunner {
                 System.out.println("Retrieval evaluation complete. Saved to " + outPath);
                 System.out.println(objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(results.get("experiments")));
             }
-            default -> System.err.println("Unknown command: " + cmd + ". Use: ingest | index | search | eval-retrieval");
+            case "eval-lab4" -> {
+                Path evalPath = Path.of(args.length > 1 && !args[1].startsWith("--") ? args[1] : DEFAULT_EVAL_SET);
+                Path outPath = Path.of(args.length > 2 && !args[2].startsWith("--") ? args[2] : DEFAULT_LAB4_OUT);
+                Map<String, Object> results = lab4Evaluator.runLab4Evaluation(evalPath, outPath);
+                System.out.println("Lab 4 evaluation complete. Saved to " + outPath);
+                System.out.println(objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(results.get("retriever_comparison_eval_set")));
+            }
+            default -> System.err.println("Unknown command: " + cmd);
         }
     }
 }

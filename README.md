@@ -105,3 +105,13 @@
    ```sh
    mvn spring-boot:run -Dspring-boot.run.arguments="eval-retrieval --spring.config.additional-location=file:./config/application.yml"
    ```
+
+9. Повний end-to-end CLI-запит RAG (`hybrid` RRF + Ollama `gemma3:12b` + валідатор цитат, ЛР4):
+   ```sh
+   mvn spring-boot:run -Dspring-boot.run.arguments="ask 'How does BaSFormer regularize sparse attention to reduce overfitting in transformers?' --mode=hybrid --top-k=5 --json-out=reports/lab-4/sample-cli-output.json --spring.config.additional-location=file:./config/application.yml"
+   ```
+
+10. Порівняння Dense / BM25 (`pg_search`) / Hybrid RRF і прогін 7 демонстраційних RAG-запитів (ЛР4):
+   ```sh
+   mvn spring-boot:run -Dspring-boot.run.arguments="eval-lab4 --spring.config.additional-location=file:./config/application.yml"
+   ```

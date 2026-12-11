@@ -64,9 +64,11 @@ public class CorpusIndexer {
         long embedAndInsertMs = (System.nanoTime() - embedStart) / 1_000_000L;
 
         long indexBuildMs = repository.rebuildHnswIndex(hnswM, efConstruction);
+        long bm25BuildMs = repository.rebuildBm25Index();
         Map<String, Object> stats = new LinkedHashMap<>(repository.getIndexStats());
         stats.put("embed_and_insert_ms", embedAndInsertMs);
         stats.put("hnsw_build_ms", indexBuildMs);
+        stats.put("bm25_build_ms", bm25BuildMs);
         stats.put("hnsw_m", hnswM);
         stats.put("hnsw_ef_construction", efConstruction);
         return stats;
